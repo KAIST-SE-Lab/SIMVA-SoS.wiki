@@ -19,3 +19,5 @@ Base action class is in [BaseAction](https://github.com/SESoS/SIMSoS/blob/develo
     public abstract DebugProperty getDebugProperty();
 
 Last two methods are for debugging and your verification property. If your verification property needs to look at every time tick, then you need to extend those method and implement them containing sufficient information to verify properties.
+
+You can look at example scenario model.
