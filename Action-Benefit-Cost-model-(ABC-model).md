@@ -5,3 +5,17 @@ SoS-level manager, who is charge of operating and managing SoS, may not have all
 # Action Benefit Cost (ABC) modeling
 
 We model each CS (system) using a set of capable behaviors. Behavior is represented using action. Action consists of two parts, benefit and cost. Benefit is acquired interest which is taken for a Cs by performing an action. This represents that the action is how Cs-level or SoS-level goal closely related is. Cost is a representation of consumed resources by performing an action.
+
+Base action class is in [BaseAction](https://github.com/SESoS/SIMSoS/blob/develop/src/main/java/kr/ac/kaist/se/simulator/BaseAction.java) file. There are number of abstract methods you need to extend to simulate SoS scenario.
+
+    /*
+     * Abstract methods
+     */
+    public abstract void addBenefit(int additionalBenefit);
+    public abstract BaseAction clone();
+    public abstract void reset();
+    public abstract void randomGenerate();
+    public abstract String getDebugTrace();
+    public abstract DebugProperty getDebugProperty();
+
+Last two methods are for debugging and your verification property. If your verification property needs to look at every time tick, then you need to extend those method and implement them containing sufficient information to verify properties.
