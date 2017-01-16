@@ -154,3 +154,101 @@ As you can notice from this code, if you don't need to use the abstracted method
 	}
 
 This is the Robot class. You must implement at least three methods; `step`, `immediateAction`, and `normalAction` method. `step` method is generating next action to operate in this CS. 'immediateAction' method is the action takes no time. For example, you can use this method as abstracted decision making mechanism. `normalAction` is the action takes time. Real movement implementation can be implemented here.
+
+
+	public class RobotScenario  extends BaseScenario {
+		private int endTick;
+		private ArrayList<BaseConstituent> csList;
+		private BaseConstituent manager;
+		private Environment env;
+		private ArrayList<BaseAction> actionList;
+
+		public RobotScenario(int type) {
+			Movement right_move = new Movement();
+
+			Robot r1, r2, r3;
+
+			r1.addCapability(right_move, 1);
+			r2.addCapability(right_move, 1);
+			r3.addCapability(right_move, 1);
+
+			BaseConstituent[] CSs = new BaseConstituent[] {r1, r2, r3};
+			BaseAction[] moves = new BaseAction[] {right_move};
+
+			this.csList = new ArrayList<>();
+			this.csList.addAll(Arrays.asList(CSs));
+			this.manager = null;
+
+			this.actionList = new ArrayList<>();
+			this.actionList.addAll(Arrays.asList(moves));
+
+			this.env = new Environment(CSs, this.actionList.toArray(new BaseAction[this.actionList.size()]));
+
+			this.endTick = 12;
+		}
+
+		@Override
+		public void init() {
+		}
+
+		@Override
+		public String getDescription() {
+			return "Robot";
+		}
+
+		@Override
+		public ArrayList<BaseConstituent> getCSList() {
+			return this.csList;
+		}
+
+		@Override
+		public BaseConstituent getManager() {
+			return this.manager;
+		}
+
+		@Override
+		public void setCSList(BaseConstituent[] CSs) {
+			if(this.csList != null)
+				this.csList.clear();
+			else
+				this.csList = new ArrayList<>();
+			this.csList.addAll(Arrays.asList(CSs));
+		}
+
+		@Override
+		public void setManager(BaseConstituent manager) {
+			this.manager = manager;
+		}
+
+		@Override
+		public void setEnvironment(Environment env) {
+			this.env = env;
+		}
+
+		@Override
+		public Environment getEnvironment() {
+			return env;
+		}
+
+		@Override
+		public ArrayList<BaseAction> getActionList() {
+			return this.actionList;
+		}
+
+		@Override
+		public void setActionList(ArrayList<BaseAction> aList) {
+			this.actionList = aList;
+		}
+
+		@Override
+		public int getEndTick() {
+			return endTick;
+		}
+
+		@Override
+		public void setEndTick(int endTick) {
+			this.endTick = endTick;
+		}
+	}
+
+Above code is scenario file. You need to implement a scenario class for simulation. `Simulator` class takes a scenario class as an input for simulation. You need to extends the `BaseScenario` class. In the constructor, you need to include which CSs are joined in simulation and their capabilities and when simulation procedure ends.
