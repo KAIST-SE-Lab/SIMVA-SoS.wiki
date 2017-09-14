@@ -1,6 +1,6 @@
 # Introduction
 
-The **Sim**ulator for **S**ystem **o**f **S**ystems (SIMSoS) is a tool for simulating given SoS model. This tool supports the simulation-based statistical model checking based on given properties. We currently support the specific SoS model, which is Action-Benefit-Cost (ABC) model, ABC-SoS model.
+The **Sim**ulation-based **V**erification and **A**nalysis for **S**ystem **o**f **S**ystems (SIMVA-SoS) is a tool for simulation, verification and analysis on given SoS model. This tool supports the simulation-based statistical model checking based on given properties. We currently support the specific SoS model, which is Action-Benefit-Cost (ABC) model, ABC-SoS model.
 
 Even though we support specific SoS model, most of SoS case scenario can be represented and simulated. We provide several example scenario and their ABC-SoS model with scenario class. You can get inspiration for modeling and simulating your SoS case scenario from our examples.
 
@@ -22,9 +22,9 @@ We recommend that you install IntelliJ to run our tool easier.
 
 ## Basic Installation from GitHub Source Code
 
-1. Checkout our SIMSoS where you want it installed.
+1. Checkout our SIMVA-SoS where you want it installed.
 
-    `$ git clone https://github.com/SESoS/SIMSoS.git`
+    `$ git clone https://github.com/SESoS/SIMVA-SoS.git`
 
 2. You have two options, load the project using gradle and IntelliJ. If you choose this, you just use **File > New > Project from Version Control > GitHub** and type our repository location. If you already downloaded our project, you just import it.
 
